@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "App-taal";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Instellingen → Apps → App → Taal → Vereenvoudigd Chinees";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Geen taaloptie? Controleer of de app Chinees ondersteunt en voeg Vereenvoudigd Chinees toe aan voorkeurstalen. Houd eerst Engels.";
+"系统和 Siri 语言保持英语。" = "Houd het systeem en de Siri-talen in het Engels.";
+"打开 YumEdit 设置" = "Open YumEdit-instellingen";
+"记录的 App" = "Opgeslagen apps";
+"已手动标记完成" = "Door u als voltooid gemarkeerd";
+"待操作" = "Te doen";
+"App 名称" = "App-naam";
+"添加" = "Toevoegen";
+"工具实现方式" = "Implementatie van de tool";
+"漏洞贡献者" = "Bijdragers aan kwetsbaarheden";
+"高风险：听写与 Siri AI 音色" = "Hoog risico: Dicteren en Siri AI-stem";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Als dit is ingeschakeld, worden alleen de bijbehorende experimentitems weergegeven. Het betekent niet dat dicteren is hersteld of dat de geavanceerde Siri AI-stem werkt. Op basis van de huidige gegevens vereist herstel van dicteren na een storing dat je de iPhone wist en een back-up terugzet; deze schakelaar garandeert geen herstel. De systeemeffecten moeten nog op een echt apparaat worden getest.";

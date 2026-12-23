@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "Jazyk aplikácie";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Nastavenia → Aplikácie → Aplikácia → Jazyk → Zjednodušená čínština";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Žiadna možnosť jazyka? Skontrolujte, či aplikácia podporuje čínštinu a pridajte zjednodušenú čínštinu medzi preferované jazyky. Najprv majte angličtinu.";
+"系统和 Siri 语言保持英语。" = "Udržujte systém a jazyky Siri v angličtine.";
+"打开 YumEdit 设置" = "Otvorte nastavenia YumEdit";
+"记录的 App" = "Uložené aplikácie";
+"已手动标记完成" = "Vami označené ako dokončené";
+"待操作" = "Ak chcete urobiť";
+"App 名称" = "Názov aplikácie";
+"添加" = "Pridať";
+"工具实现方式" = "Implementácia nástroja";
+"漏洞贡献者" = "Prispievatelia k zraniteľnostiam";
+"高风险：听写与 Siri AI 音色" = "Vysoké riziko: Diktovanie a hlas Siri AI";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Po zapnutí sa zobrazia iba príslušné položky experimentov. Neznamená to, že diktovanie je opravené alebo že pokročilý hlas Siri AI funguje. Podľa existujúcich záznamov obnovenie diktovania po zlyhaní vyžaduje vymazať iPhone a obnoviť zálohu; tento prepínač opravu nezaručuje. Účinky na systém treba stále overiť na skutočnom zariadení.";

@@ -54,7 +54,7 @@ struct UpdateLampView: View {
         do {
             var request = URLRequest(url: url)
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-            request.setValue("YumEdit/2.0.0", forHTTPHeaderField: "User-Agent")
+            request.setValue("YumEdit/3.0.0", forHTTPHeaderField: "User-Agent")
             request.timeoutInterval = 15
             let (data, response) = try await URLSession.shared.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else {
@@ -94,7 +94,7 @@ struct CurrentReleaseNotesView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("2.0.0 Prerelease") {
+                Section("3.0.0") {
                     Text("四种听写与 Siri AI 音色实验策略；恢复按本次记录执行。")
                     Text("设备状态显示 Audio 机型；高级选项集中管理校验基准。")
                     Text("高级音色与听写效果待真机验证。写入前请备份整机。")

@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "Rakenduse keel";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Seaded → Rakendused → Rakendus → Keel → Lihtsustatud hiina keel";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Kas keelevalikut pole? Kontrollige, kas rakendus toetab hiina keelt, ja lisage eelistatud keeltele lihtsustatud hiina keel. Hoidke kõigepealt inglise keelt.";
+"系统和 Siri 语言保持英语。" = "Hoidke süsteem ja Siri keeled inglise keeles.";
+"打开 YumEdit 设置" = "Avage YumEditi sätted";
+"记录的 App" = "Salvestatud rakendused";
+"已手动标记完成" = "Teie poolt lõpetatuks märgitud";
+"待操作" = "Teha";
+"App 名称" = "Rakenduse nimi";
+"添加" = "Lisa";
+"工具实现方式" = "Tööriista teostus";
+"漏洞贡献者" = "Haavatavuste kaastöötajad";
+"高风险：听写与 Siri AI 音色" = "Suur risk: Dikteerimine ja Siri AI hääl";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Kui see on lubatud, kuvatakse ainult vastavad katsetuste kirjed. See ei tähenda, et dikteerimine on parandatud või et täiustatud Siri AI hääl töötab. Olemasolevate märgete kohaselt nõuab dikteerimise taastamine pärast riket iPhone'i kustutamist ja varukoopia taastamist; see lüliti ei taga parandust. Süsteemi mõjusid tuleb veel päris seadmes testida.";

@@ -4,6 +4,7 @@
 
 ## 行为
 
+- **3.0.0 正式版（build 29）：**高级选项中的「工具实现方式」可在 `bad_query`、`worse_query` 和 Splork(hotd0g) 之间切换，默认 Splork(hotd0g)；原预设二级菜单已移除。听写与 Siri AI 音色实验增加总开关和红色高风险提示，关闭时隐藏主页相关入口。关于页更新漏洞贡献者头像、X 账号、漏洞名称和 GitHub 仓库。高级选项不再提供 App 语言入口，相关研究移至独立的 YumEdit PoC。系统效果仍需真机验证，写入前请备份整机。
 - **1.4.0（build 21）：**旧机型“两步一键开启苹果智能”流程已在真机验证，但目前可能导致听写失效。iPhone 13 及更早机型的设备身份校验不再因主板或芯片标识的字母大小写不同而误判；高级选项可导入原版 plist 或手填原始参数作为校验基准，恢复仍须匹配缓存指纹；主页保留可选的美版覆写策略，并更新黑色主调图标。
 - **1.3.2（build 19）：**主页固定新增「覆写为美版」开关，默认开启。关闭时，原生支持机型不执行销售地区写入；旧机型第一阶段仍可写入能力字段并临时伪装，但保留原 `CountryCode / RegionInfo`，监管型号按原销售地区与临时机型匹配，第二阶段恢复真实机型与原行货监管型号。开启时写入 `LL / LL/A` 及相应美版监管型号。两阶段入口改称「两步一键开启苹果智能」，不再标记为实验性选项。主页状态卡扩大并可独立滚动，补充系统版本、硬件身份和开启方式；恢复按钮去除 `plist` 字样并与 Respring 等高。
 - **1.3.1 正式版（build 17）：**旧机型能力写入参考用户提供的 Strata 变更预览：将 `CacheData` 的国行限制、非国行及生成式模型能力三个已知槽位改为目标值，同时写入 `LL/LL/A`、整数 `SiriMode=2` 和 `A62OafQ85EJAiiqKn4agtg=1`。临时机型伪装为可选项，开启时只改 `ProductType`；恢复阶段从同设备历史备份恢复真实身份，保留能力与区域字段。已写入能力值的旧设备仍可重新进入两阶段流程，必要时补做临时机型伪装。检测到两个已存在的扩图能力键值异常时，主页提供一键备份修正。恢复机型后明确警告不要进入「设置 → Siri」。实验页提供完整机型、板号、CPU、监管型号及销售地区伪装；允许从已知的仅 ProductType 伪装状态继续进行完整伪装。已补齐 iPadOS 26/27 兼容旧 iPad 的板号和芯片识别；机型名称与 ProductType 并排显示，主页信息按钮直接显示版本和构建号，并按屏幕高度填充布局。监管型号无法唯一核实的目标组合拒绝自动伪装。**两阶段效果仍需更多真机验证。**
@@ -31,8 +32,19 @@
 
 打开 `YumEdit.xcodeproj`。目标默认 Team ID 为 B2F9932GMA、Bundle ID 为 `com.hyumpix.yumedit`，App Group 为 `group.com.hyumpix.yumedit`。签名 profile 必须授权至少一个 App Group；App 会读取签名中实际授予的组名。P12 证书本身不会授予 App Group，若侧载工具移除该权限，漏洞无法运行。iPhone Duo 窗口采用最大 600pt 的居中布局。
 
-本项目基于 forcequitOS/worse_query 的 GPL-3.0 漏洞 PoC，并保留其 LICENSE。界面及区域写入逻辑为新实现。监管型号表依据 Apple 官方机型列表；旧版伪装识别用的硬件型号和芯片映射参考 libimobiledevice/libirecovery；SiriMode 键参考 PoomSmart/MGKeys。旧机型方案重构感谢 [@snow_femos](https://x.com/snow_femos) 的发现。尚未在所有支持机型完成实测，请先备份整机。
+高级选项中的「工具实现方式」可选择 `bad_query`、`worse_query` 或 Splork(hotd0g)，选择保存在本机。默认使用 Splork(hotd0g)。iOS 27.3 及以上由 Splork 先通过 VoiceShortcuts 的书签解析取得 App Group 父目录权限，再以单个 App Group 的竞争获取 MobileGestalt Caches 的读写 token；iOS 26、27.0–27.2 继续使用 App Group `Library/Caches` 查询路线。27.3+ 需要签名额外包含 `com.apple.security.exception.mach-lookup.global-name` 中的 `com.apple.siri.VoiceShortcuts.xpc` 与 `com.apple.siriactionsd.xpc`（或等价的 VoiceShortcuts 权限）；缺少时 27.3+ 无法建立连接。各路线尚未在真机逐一复现验证。
+
+漏洞实现来源包括 [forcequitOS/bad_query](https://github.com/forcequitOS/bad_query)、[forcequitOS/worse_query](https://github.com/forcequitOS/worse_query)、[huami1314/splork](https://github.com/huami1314/splork) 及其上游 [lostfnm/hotd0g](https://github.com/lostfnm/hotd0g)；项目保留 GPL-3.0 LICENSE。界面及区域写入逻辑为新实现。监管型号表依据 Apple 官方机型列表；旧版伪装识别用的硬件型号和芯片映射参考 libimobiledevice/libirecovery；SiriMode 键参考 PoomSmart/MGKeys。旧机型方案重构感谢 [@snow_femos](https://x.com/snow_femos) 的发现。尚未在所有支持机型完成实测，请先备份整机。
 
 iPad 型号表以 [Apple 官方 iPad 型号列表](https://support.apple.com/en-us/108043) 与 [libirecovery 设备标识列表](https://github.com/libimobiledevice/libirecovery/blob/master/src/libirecovery.c) 交叉核对。`respring.html` 源于 [Gester/BQTool](https://github.com/sasobhabha/Gester) 的 MIT 授权实现，保留其原始文件内容；Gester 的版权与许可见该仓库 LICENSE。
 
 欧洲选项使用 [Apple 官方 iPhone 型号列表](https://support.apple.com/en-us/108044) 核对监管型号；销售后缀采用保守的[社区区域代码表](https://gist.github.com/donn/0c501ab625625c381fdf3210bf0ff275)并要求两个 MobileGestalt 字段精确成对匹配。Apple 未公开完整销售后缀表，因此某些真实欧洲设备可能被拒绝；这比猜测其区域安全。
+
+## YumEdit PoC（App Language + Dictation）
+
+`RegionSwitch/PoC/AppLanguage` 是一个共享 bundle ID（`com.hyumpix.applanguagepoc`）的实验 App，内含两个标签页，避免额外占用一个安装名额：
+
+- **App Language**：验证 `worse_query` 与 Splork(hotd0g) 能否读取和修改系统及每个 App 的语言偏好；不包含 `bad_query`。默认只读，写入测试需手动开启保护开关并逐次备份、读回校验和回滚。
+- **Dictation**：只读听写诊断，仅使用 Splork(hotd0g)，扫描语音/助手资源、MobileAsset/UAF 元数据、`H*.bundle`、版本字符串和可读日志，保存带时间戳的报告并可与上一份快照比较。不会写入或修复系统文件。
+
+0.2.4 起 PoC 界面已中文化，听写诊断支持 worse_query / Splork(hotd0g) 路线选择；App Language 写入后增加 CFPreferences 同步尝试，若仍不生效，cfprefsd 缓存可能需要重启设备才能清除。具体路径、签名要求和真机测试步骤见 [PoC README](PoC/AppLanguage/README.md)。该 App 尚未在真机验证；YumEdit 高级选项已移除 App 语言入口，相关研究在独立 PoC 中进行。

@@ -6,5 +6,10 @@
 	<array>
 		<string>group.com.hyumpix.yumedit</string>
 	</array>
+	<key>com.apple.security.exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.apple.siri.VoiceShortcuts.xpc</string>
+		<string>com.apple.siriactionsd.xpc</string>
+	</array>
 </dict>
 </plist>

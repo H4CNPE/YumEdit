@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "Lingwa tal-App";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Settings → Apps → App → Lingwa → Ċiniż Simplifikat";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Ebda għażla Lingwa? Iċċekkja jekk l-app tappoġġjax iċ-Ċiniż u żid iċ-Ċiniż Simplifikat mal-lingwi preferuti. Żomm l-Ingliż l-ewwel.";
+"系统和 Siri 语言保持英语。" = "Żomm is-sistema u l-lingwi Siri bl-Ingliż.";
+"打开 YumEdit 设置" = "Iftaħ Settings YumEdit";
+"记录的 App" = "Apps salvati";
+"已手动标记完成" = "Immarkat komplut minnek";
+"待操作" = "Biex tagħmel";
+"App 名称" = "Isem tal-app";
+"添加" = "Żid";
+"工具实现方式" = "Implimentazzjoni tal-għodda";
+"漏洞贡献者" = "Kontributuri tal-vulnerabbiltajiet";
+"高风险：听写与 Siri AI 音色" = "Riskju għoli: Dettatura u vuċi Siri AI";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Meta jkun attivat, jintwerew biss id-dħuliet tal-esperiment relatati. Dan ma jfissirx li d-dettatura hija msewwija jew li l-vuċi avvanzata ta’ Siri AI se taħdem. Skont ir-rekords attwali, l-irkupru tad-dettatura wara falliment jeħtieġ li tħassar l-iPhone u tirrestawra backup; dan is-swiċċ ma jiggarantixxix tiswija. L-effetti tas-sistema għad iridu jiġu ttestjati fuq apparat veru.";

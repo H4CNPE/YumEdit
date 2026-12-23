@@ -3,49 +3,50 @@ import SwiftUI
 struct AboutView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
-    private let contributors: [(name: String, handle: String, avatar: String, note: String?)] = [
-        ("Murkuwuwuwu", "Murkuwuwuwu", "Avatar-murkuwuwu", "本工具使用的漏洞贡献者"),
-        ("HYumPiX", "HYumPiX", "Avatar-HYumPiX", nil),
-        ("DawnToDusk_", "DawnToDusk_", "Avatar-DawnToDusk_", nil)
+    private let exploitContributors: [(name: String, handle: String, avatar: String, vulnerability: String)] = [
+        ("Murkuwuwuwu", "Murkuwuwuwu", "Avatar-murkuwuwu", "worse_query"),
+        ("forcequitOS", "forcequitOS", "Avatar-forcequitOS", "bad_query"),
+        ("lostfnm", "lost_fnm", "Avatar-lostfnm", "hotd0g"),
+        ("huami1314", "huami_1214", "Avatar-huami", "Splork(hotd0g)")
+    ]
+    private let contributors: [(name: String, handle: String, avatar: String)] = [
+        ("HYumPiX", "HYumPiX", "Avatar-HYumPiX"),
+        ("DawnToDusk_", "DawnToDusk_", "Avatar-DawnToDusk_")
+    ]
+    private let repositories: [(name: String, url: String)] = [
+        ("H4CNPE / YumEdit", "https://github.com/H4CNPE/YumEdit"),
+        ("forcequitOS / bad_query", "https://github.com/forcequitOS/bad_query"),
+        ("forcequitOS / worse_query", "https://github.com/forcequitOS/worse_query"),
+        ("lostfnm / hotd0g", "https://github.com/lostfnm/hotd0g"),
+        ("huami1314 / splork", "https://github.com/huami1314/splork")
     ]
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("贡献者").font(.title2.bold())
+                    Text("漏洞贡献者").font(.title2.bold())
+                    ForEach(exploitContributors, id: \.handle) { person in
+                        contributorRow(name: person.name, handle: person.handle,
+                                       avatar: person.avatar, vulnerability: person.vulnerability)
+                    }
+                    Text("贡献者").font(.headline).padding(.top, 4)
                     ForEach(contributors, id: \.handle) { person in
+                        contributorRow(name: person.name, handle: person.handle,
+                                       avatar: person.avatar, vulnerability: nil)
+                    }
+                    Text("GitHub 仓库").font(.headline).padding(.top, 4)
+                    ForEach(repositories, id: \.url) { repository in
                         Button {
                             TapSound.play(.confirm)
-                            openURL(URL(string: "https://x.com/\(person.handle)")!)
+                            if let url = URL(string: repository.url) { openURL(url) }
                         } label: {
-                            HStack(spacing: 12) {
-                                Image(person.avatar).resizable().scaledToFill()
-                                    .frame(width: 48, height: 48).clipShape(Circle())
-                                VStack(alignment: .leading) {
-                                    Text(person.name).font(.headline)
-                                    Text("@\(person.handle) · X").font(.caption).foregroundStyle(.secondary)
-                                    if let note = person.note {
-                                        Text(YumLocalization.text(note)).font(.caption2.weight(.semibold)).foregroundStyle(.cyan)
-                                    }
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.up.right").foregroundStyle(.secondary)
-                            }
-                            .padding(10).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
+                            Label(repository.name, systemImage: "chevron.left.forwardslash.chevron.right")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(14).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
                         }
                         .buttonStyle(.plain)
                     }
-                    Text("GitHub 仓库").font(.headline).padding(.top, 4)
-                    Button {
-                        TapSound.play(.confirm)
-                        openURL(URL(string: "https://github.com/H4CNPE/YumEdit")!)
-                    } label: {
-                        Label("H4CNPE / YumEdit", systemImage: "chevron.left.forwardslash.chevron.right")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(14).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
-                    }
-                    .buttonStyle(.plain)
                     let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "未知"
                     let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "未知"
                     Text(YumLocalization.text("版本 \(version) · 构建 \(build)"))
@@ -61,5 +62,28 @@ struct AboutView: View {
             }}
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func contributorRow(name: String, handle: String, avatar: String, vulnerability: String?) -> some View {
+        Button {
+            TapSound.play(.confirm)
+            openURL(URL(string: "https://x.com/\(handle)")!)
+        } label: {
+            HStack(spacing: 12) {
+                Image(avatar).resizable().scaledToFill()
+                    .frame(width: 48, height: 48).clipShape(Circle())
+                VStack(alignment: .leading) {
+                    Text(name).font(.headline)
+                    Text("@\(handle) · X").font(.caption).foregroundStyle(.secondary)
+                    if let vulnerability {
+                        Text(vulnerability).font(.caption2.weight(.semibold)).foregroundStyle(.cyan)
+                    }
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right").foregroundStyle(.secondary)
+            }
+            .padding(10).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
     }
 }

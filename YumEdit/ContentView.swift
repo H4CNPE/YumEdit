@@ -34,6 +34,7 @@ struct ContentView: View {
     @ObservedObject private var quickAction = QuickActionState.shared
     @AppStorage("overwriteUSRegion") private var overwriteUSRegion = true
     @AppStorage("advancedToneEnabled") private var advancedToneEnabled = false
+    @AppStorage("dictationToneEnabled") private var dictationToneEnabled = false
     @State private var busy = false
     @State private var success = false
     @State private var deviceSnapshot: RegionWriter.DeviceSnapshot?
@@ -45,7 +46,7 @@ struct ContentView: View {
     @State private var showEditorRisk = false
     @State private var respringActive = false
     @State private var showEditor = false
-    @State private var showPresets = false
+    @State private var showTools = false
     @State private var showExperiments = false
     @State private var showOlderFlow = false
     @State private var showAdvancedToneFlow = false
@@ -60,7 +61,7 @@ struct ContentView: View {
     private var versionBadge: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        return "v\(version) · build \(build) · Prerelease"
+        return "v\(version) · build \(build) · Release"
     }
 
     private var actionLayout: AnyLayout {
@@ -73,7 +74,7 @@ struct ContentView: View {
         if busy { return "处理中…" }
         if deviceSnapshot?.photoRepairNeeded == true { return "检测到扩图字段异常，点击修正" }
         if deviceSnapshot?.isOlderDevice == true { return "两步一键开启苹果智能" }
-        if advancedToneEnabled && isAdvancedToneCandidate { return "伪装成更新机型以启用高级 Siri AI" }
+        if advancedToneActive { return "伪装成更新机型以启用高级 Siri AI" }
         if !overwriteUSRegion && deviceSnapshot?.isSpoofed != true { return "保持原销售地区，无需写入" }
         if deviceSnapshot?.isComplete == true { return "已完成，无需再次写入" }
         if deviceSnapshot?.isSpoofed == true { return "恢复真实机型并启动 Apple Intelligence" }
@@ -83,13 +84,16 @@ struct ContentView: View {
     private var primaryActionDisabled: Bool {
         guard let snapshot = deviceSnapshot else { return true }
         if snapshot.photoRepairNeeded || snapshot.isSpoofed || snapshot.isOlderDevice ||
-            (advancedToneEnabled && isAdvancedToneCandidate) { return false }
+            advancedToneActive { return false }
         if !overwriteUSRegion { return true }
         return snapshot.isComplete
     }
     private var isAdvancedToneCandidate: Bool {
         guard let model = deviceSnapshot?.physicalModel else { return false }
         return ["iPhone16,1", "iPhone16,2"].contains(model)
+    }
+    private var advancedToneActive: Bool {
+        dictationToneEnabled && advancedToneEnabled && isAdvancedToneCandidate
     }
 
     private var salesPolicyDescription: String {
@@ -111,6 +115,12 @@ struct ContentView: View {
                 Spacer()
                 UpdateLampView()
             }
+            if !readingSnapshot, let deviceSnapshot {
+                Text(DeviceNames.labeled(deviceSnapshot.physicalModel))
+                    .font(.title3.weight(.medium))
+                    .foregroundStyle(Color(red: 0.64, green: 0.83, blue: 0.88))
+                    .padding(.bottom, 2)
+            }
             ScrollView {
                 if readingSnapshot {
                     ProgressView("正在读取 MobileGestalt…")
@@ -119,10 +129,6 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, minHeight: 150, alignment: .center)
                 } else if let deviceSnapshot {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(DeviceNames.labeled(deviceSnapshot.physicalModel))
-                            .font(.title3.weight(.medium))
-                            .foregroundStyle(Color(red: 0.64, green: 0.83, blue: 0.88))
-                            .padding(.bottom, 4)
                         Text(YumLocalization.text("系统版本：\(ProcessInfo.processInfo.operatingSystemVersionString)"))
                         if deviceSnapshot.isSpoofed {
                             Text(YumLocalization.text("缓存机型：\(DeviceNames.labeled(deviceSnapshot.cachedModel))"))
@@ -219,20 +225,26 @@ struct ContentView: View {
                 .padding(.vertical, 12)
                 .background(Color(white: 0.10), in: RoundedRectangle(cornerRadius: 14))
                 if deviceSnapshot?.isOlderDevice == true {
-                    actionLayout {
+                    if dictationToneEnabled {
+                        actionLayout {
+                            Button("修复面容") { TapSound.play(.warning); runFaceRepair() }
+                                .buttonStyle(HomeActionStyle())
+                            Button("修复听写") {
+                                TapSound.play(.warning)
+                                guard RegionWriter.selectedExperimentStrategy != nil else {
+                                    status = "请先在高级选项选择实验策略"; return
+                                }
+                                runDictationRepair()
+                            }
+                            .buttonStyle(HomeActionStyle())
+                        }
+                        .disabled(busy || readingSnapshot)
+                    } else {
                         Button("修复面容") { TapSound.play(.warning); runFaceRepair() }
                             .buttonStyle(HomeActionStyle())
-                        Button("修复听写") {
-                            TapSound.play(.warning)
-                            guard RegionWriter.selectedExperimentStrategy != nil else {
-                                status = "请先在高级选项选择实验策略"; return
-                            }
-                            runDictationRepair()
-                        }
-                        .buttonStyle(HomeActionStyle())
+                            .disabled(busy || readingSnapshot)
                     }
-                    .disabled(busy || readingSnapshot)
-                } else if isAdvancedToneCandidate {
+                } else if isAdvancedToneCandidate && dictationToneEnabled {
                     Toggle("启用高级 Siri AI 音色", isOn: Binding(
                         get: { advancedToneEnabled },
                         set: { enabled in
@@ -257,7 +269,7 @@ struct ContentView: View {
                         showOlderFlow = true
                         return
                     }
-                    if advancedToneEnabled && isAdvancedToneCandidate {
+                    if advancedToneActive {
                         TapSound.play(.confirm)
                         showAdvancedToneFlow = true
                         return
@@ -339,9 +351,9 @@ struct ContentView: View {
                     }
                     Button {
                         TapSound.play()
-                        showPresets = true
+                        showTools = true
                     } label: {
-                        Label("预设修改", systemImage: "switch.2")
+                        Label("工具实现方式", systemImage: "switch.2")
                     }
                 }
                 .buttonStyle(HomeActionStyle()).disabled(busy)
@@ -421,7 +433,7 @@ struct ContentView: View {
         }
         .fullScreenCover(isPresented: $respringActive) { NeoSpringView() }
         .sheet(isPresented: $showEditor) { GestaltEditorView() }
-        .sheet(isPresented: $showPresets) { PresetsView() }
+        .sheet(isPresented: $showTools) { ExploitMethodView() }
         .sheet(isPresented: $showExperiments) { ExperimentsView() }
         .sheet(isPresented: $showOlderFlow) { OlderDeviceFlowView() }
         .sheet(isPresented: $showAdvancedToneFlow) { AdvancedToneFlowView() }
@@ -463,7 +475,7 @@ struct ContentView: View {
         .onChange(of: showExperiments) { _, visible in if !visible { refreshSnapshot() } }
         .onChange(of: showOlderFlow) { _, visible in if !visible { refreshSnapshot() } }
         .onChange(of: showEditor) { _, visible in if !visible { refreshSnapshot() } }
-        .onChange(of: showPresets) { _, visible in if !visible { refreshSnapshot() } }
+        .onChange(of: showTools) { _, visible in if !visible { refreshSnapshot() } }
         .preferredColorScheme(.dark)
     }
 
@@ -574,6 +586,30 @@ nonisolated enum RegionWriter {
         }
         var isFull: Bool { self == .fullRestoreAll || self == .fullKeepAudio }
         var keepsAudio: Bool { self == .fullKeepAudio || self == .originalPlusAudioKeepAudio }
+    }
+    enum ExploitRoute: Int, CaseIterable, Sendable, Identifiable {
+        case badQuery = 0, worseQuery = 1, splork = 2
+        var id: Int { rawValue }
+        var title: String {
+            switch self {
+            case .badQuery: "bad_query"
+            case .worseQuery: "worse_query"
+            case .splork: "Splork(hotd0g)"
+            }
+        }
+        var support: String {
+            switch self {
+            case .badQuery: "iOS 26.0–26.6.1 / 27.0b4"
+            case .worseQuery: "iOS 26 · 27.0–27.2"
+            case .splork: "iOS 26–27.2 · 27.3+"
+            }
+        }
+    }
+    static var defaultExploitRoute: ExploitRoute { .splork }
+    static var selectedExploitRoute: ExploitRoute {
+        guard let raw = UserDefaults.standard.object(forKey: "exploitRoute") as? Int,
+              let route = ExploitRoute(rawValue: raw) else { return defaultExploitRoute }
+        return route
     }
     static var selectedExperimentStrategy: ExperimentStrategy? {
         ExperimentStrategy(rawValue: UserDefaults.standard.integer(forKey: "experimentStrategy"))
@@ -987,7 +1023,7 @@ nonisolated enum RegionWriter {
     static func readDeviceSnapshot() -> (DeviceSnapshot?, String?) {
         do {
             let handle = try accessHandle()
-            defer { worse_query_release(handle) }
+            defer { YumEditReleaseExploitHandle(handle) }
             let root = try readRoot()
             guard let extra = root["CacheExtra"] as? [String: Any] else { throw WriteError.verify }
             let physical = deviceIdentifier()
@@ -1182,7 +1218,7 @@ nonisolated enum RegionWriter {
         let encoded = try PropertyListSerialization.data(fromPropertyList: stored, format: .binary, options: 0)
         try encoded.write(to: originalIdentityURL, options: .atomic)
         let handle = try accessHandle()
-        defer { worse_query_release(handle) }
+        defer { YumEditReleaseExploitHandle(handle) }
         let current = try readRoot()
         let match = matchingOriginalIdentity(current: current) != nil
         return "已导入 \(fields.product) 的原版身份。\(match ? "与当前缓存指纹匹配，可参与恢复校验。" : "与当前缓存指纹不匹配，仅保存用于核对，暂不参与恢复写入。")"
@@ -1191,7 +1227,7 @@ nonisolated enum RegionWriter {
     static func saveOriginalIdentity(product: String, board: String, cpu: String,
                                      regulatoryModel: String, countryCode: String) throws -> String {
         let handle = try accessHandle()
-        defer { worse_query_release(handle) }
+        defer { YumEditReleaseExploitHandle(handle) }
         let currentRoot = try readRoot()
         var root = storedOriginalIdentity() ?? currentRoot
         guard var extra = root["CacheExtra"] as? [String: Any],
@@ -1264,13 +1300,8 @@ nonisolated enum RegionWriter {
             let original = try Data(contentsOf: backup)
             guard let root = try PropertyListSerialization.propertyList(from: original, format: nil) as? [String: Any],
                   root["CacheExtra"] is [String: Any] else { return (false, "备份 plist 无效，未恢复", false) }
-            let signedGroups = YumEditSigningGroups() ?? []
-            guard let group = signedGroups.first(where: {
-                FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
-            }) else { return (false, "当前签名没有可用 App Group，无法恢复", false) }
-            let handle = worse_query(dir, group, false, false)
-            guard handle >= 0 else { return (false, "无法访问 MobileGestalt（错误码：\(handle)）", false) }
-            defer { worse_query_release(handle) }
+            let handle = try accessHandle()
+            defer { YumEditReleaseExploitHandle(handle) }
             let target = URL(fileURLWithPath: dir).appendingPathComponent("com.apple.MobileGestalt.plist")
             let current = try Data(contentsOf: target)
             if current == original { return (true, "当前缓存已与所选备份一致，无需恢复。", false) }
@@ -1315,7 +1346,7 @@ nonisolated enum RegionWriter {
     }
     static func readFields() throws -> [EditorField] {
         let handle = try accessHandle()
-        defer { worse_query_release(handle) }
+        defer { YumEditReleaseExploitHandle(handle) }
         let root = try readRoot()
         guard let extra = root["CacheExtra"] as? [String: Any] else { throw WriteError.verify }
         return extra.keys.sorted().map { key in
@@ -1357,9 +1388,7 @@ nonisolated enum RegionWriter {
         }
     }
     private static func accessHandle() throws -> Int64 {
-        let groups = YumEditSigningGroups() ?? []
-        guard let group = groups.first(where: { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil }) else { throw AccessError.noGroup }
-        let handle = worse_query(dir, group, false, false)
+        let handle = YumEditAcquireExploitHandle(selectedExploitRoute.rawValue)
         guard handle >= 0 else { throw AccessError.exploit(handle) }
         return handle
     }
@@ -1581,7 +1610,7 @@ nonisolated enum RegionWriter {
     private static func mutateRoot(_ transform: ([String: Any]) throws -> [String: Any]) -> (Bool, String) {
         do {
             let handle = try accessHandle()
-            defer { worse_query_release(handle) }
+            defer { YumEditReleaseExploitHandle(handle) }
             let target = URL(fileURLWithPath: dir).appendingPathComponent("com.apple.MobileGestalt.plist")
             let original = try Data(contentsOf: target)
             guard let root = try PropertyListSerialization.propertyList(from: original, format: nil) as? [String: Any] else { throw WriteError.verify }
@@ -1938,18 +1967,24 @@ nonisolated enum RegionWriter {
         source: SalesSource?, requireSpoof: Bool, overwriteUSRegion: Bool
     ) -> (Bool, String) {
         if isOlderAIEligible(deviceIdentifier()) { return (false, "旧机型请使用两阶段流程") }
-        let signedGroups = YumEditSigningGroups() ?? []
-        guard !signedGroups.isEmpty else {
-            return (false, "当前签名没有 App Group。P12 证书本身不授予此权限；请使用包含 App Group 的 provisioning profile 重新签名。")
+        if selectedExploitRoute != .badQuery {
+            let signedGroups = YumEditSigningGroups() ?? []
+            guard !signedGroups.isEmpty else {
+                return (false, "当前签名没有 App Group。P12 证书本身不授予此权限；请使用包含 App Group 的 provisioning profile 重新签名。")
+            }
+            guard signedGroups.contains(where: {
+                FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
+            }) else {
+                return (false, "签名含 App Group，但其容器不可访问：\(signedGroups.joined(separator: ", "))")
+            }
         }
-        guard let group = signedGroups.first(where: {
-            FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
-        }) else {
-            return (false, "签名含 App Group，但其容器不可访问：\(signedGroups.joined(separator: ", "))")
+        let handle: Int64
+        do {
+            handle = try accessHandle()
+        } catch {
+            return (false, error.localizedDescription)
         }
-        let handle = worse_query(dir, group, false, false)
-        guard handle >= 0 else { return (false, "无法访问 MobileGestalt（错误码：\(handle)）") }
-        defer { worse_query_release(handle) }
+        defer { YumEditReleaseExploitHandle(handle) }
         let target = URL(fileURLWithPath: dir).appendingPathComponent("com.apple.MobileGestalt.plist")
         do {
             let original = try Data(contentsOf: target)

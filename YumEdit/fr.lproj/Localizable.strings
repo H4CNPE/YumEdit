@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "Langue de l'application";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Paramètres → Applications → Application → Langue → Chinois simplifié";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Pas d'option de langue ? Vérifiez si l'application prend en charge le chinois et ajoutez le chinois simplifié aux langues préférées. Gardez l'anglais d'abord.";
+"系统和 Siri 语言保持英语。" = "Gardez les langues du système et de Siri en anglais.";
+"打开 YumEdit 设置" = "Ouvrez les paramètres YumEdit";
+"记录的 App" = "Applications enregistrées";
+"已手动标记完成" = "Marqué comme terminé par vous";
+"待操作" = "Faire";
+"App 名称" = "Nom de l'application";
+"添加" = "Ajouter";
+"工具实现方式" = "Implémentation de l’outil";
+"漏洞贡献者" = "Contributeurs aux vulnérabilités";
+"高风险：听写与 Siri AI 音色" = "Risque élevé : Dictée et voix Siri AI";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Une fois activé, il affiche uniquement les entrées des expériences correspondantes. Cela ne signifie pas que la dictée est réparée ou que la voix Siri AI avancée fonctionnera. D’après les enregistrements actuels, rétablir la dictée après une défaillance nécessite d’effacer l’iPhone et de restaurer une sauvegarde ; ce commutateur ne garantit pas une réparation. Les effets sur le système doivent encore être vérifiés sur un appareil réel.";

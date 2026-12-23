@@ -437,3 +437,17 @@
 "写入 LL / LL/A，并为真实或临时机型匹配美版监管型号。" = "Write LL / LL/A and match the US regulatory model for the real or temporary model.";
 "保留当前销售地区；两阶段流程按原地区匹配监管型号。" = "Keep the current sales region; the two-stage flow matches the regulatory model to the original region.";
 "保留当前销售地区；原生支持机型不执行美版写入。" = "Keep the current sales region; native-supported models skip the US-region write.";
+"App 语言" = "App sprog";
+"设置 → Apps → 对应 App → 语言 → 简体中文" = "Indstillinger → Apps → App → Sprog → Forenklet kinesisk";
+"没有「语言」选项？检查 App 是否支持中文，并在系统首选语言中添加简体中文；英语保持第一。" = "Ingen sprogvalg? Tjek, om appen understøtter kinesisk, og føj forenklet kinesisk til foretrukne sprog. Hold engelsk først.";
+"系统和 Siri 语言保持英语。" = "Hold systemet og Siri-sprogene på engelsk.";
+"打开 YumEdit 设置" = "Åbn YumEdit-indstillinger";
+"记录的 App" = "Gemte apps";
+"已手动标记完成" = "Mærket komplet af dig";
+"待操作" = "At gøre";
+"App 名称" = "App navn";
+"添加" = "Tilføj";
+"工具实现方式" = "Værktøjets implementering";
+"漏洞贡献者" = "Bidragydere til sårbarheder";
+"高风险：听写与 Siri AI 音色" = "Høj risiko: Diktering og Siri AI-stemme";
+"开启后只显示相关实验入口，不代表听写已修复或高级 Siri AI 音色可用。根据现有记录，听写失效后的恢复需要抹掉 iPhone 并恢复备份；本开关不保证修复。系统效果仍待真机验证。" = "Når den er aktiveret, vises kun de relaterede eksperimentposter. Det betyder ikke, at dikteringen er repareret, eller at den avancerede Siri AI-stemme virker. Ifølge de nuværende optegnelser kræver gendannelse af diktering efter en fejl, at iPhonen slettes, og en sikkerhedskopi gendannes; denne kontakt garanterer ikke en reparation. Systemets effekter skal stadig testes på en rigtig enhed.";
